@@ -1,4 +1,5 @@
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -37,12 +38,39 @@ def find_python(directory: Path, override: str | None = None) -> str:
     return str(base_python.resolve() if base_python.is_file() else Path(sys.executable).resolve())
 
 
+def child_environment() -> dict[str, str]:
+    environment = os.environ.copy()
+    environment["PYTHONIOENCODING"] = "utf-8"
+    return environment
+
+
+def should_suppress_output(name: str, line: str) -> bool:
+    if "logging in using static token" in line:
+        return True
+    if name == "otamarBot":
+        return (
+            "davey is not installed, voice will NOT be supported" in line
+            or ("Logged in as " in line and "; synced " in line)
+        )
+    if name == "uiroBot":
+        return (
+            ("時報を " in line and " 件登録しました。" in line)
+            or "ログイン完了: " in line
+        )
+    return False
+
+
 def pipe_output(name: str, stream, stop_event: threading.Event) -> None:
     assert stream is not None
     for raw_line in iter(stream.readline, ""):
         if stop_event.is_set():
             break
         line = raw_line.rstrip("\r\n")
+        if "has connected to Gateway (Session ID:" in line:
+            print(f"[{name}] Discordに接続しました。", flush=True)
+            continue
+        if should_suppress_output(name, line):
+            continue
         print(f"[{name}] {line}", flush=True)
     stream.close()
 
@@ -108,6 +136,7 @@ def main() -> int:
                 text=True,
                 encoding="utf-8",
                 errors="replace",
+                env=child_environment(),
             )
             processes.append((name, process))
 

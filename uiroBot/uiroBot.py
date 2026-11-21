@@ -10,7 +10,31 @@ import yaml
 from discord.ext import commands, tasks
 from dotenv import load_dotenv
 
+
+class IgnoreUnusedDiscordWarnings(logging.Filter):
+    _messages = {
+        (
+            "discord.client",
+            "PyNaCl is not installed, voice will NOT be supported",
+        ),
+        (
+            "discord.client",
+            "davey is not installed, voice will NOT be supported",
+        ),
+        (
+            "discord.ext.commands.bot",
+            "Privileged message content intent is missing, commands may not work as expected.",
+        ),
+    }
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        return (record.name, record.getMessage()) not in self._messages
+
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+for handler in logging.getLogger().handlers:
+    handler.addFilter(IgnoreUnusedDiscordWarnings())
+
 log = logging.getLogger("uiroBot")
 
 BASE_DIR = Path(__file__).resolve().parent
