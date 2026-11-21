@@ -9,7 +9,7 @@ from typing import Iterable
 
 ROOT_DIR = Path(__file__).resolve().parent
 BOTS = (
-    ("otamarBot", ROOT_DIR / "otamarBot" / "discordbot.py"),
+    ("otamarBot", ROOT_DIR / "otamarBot" / "otamarBot.py"),
     ("uiroBot", ROOT_DIR / "uiroBot" / "bot.py"),
 )
 

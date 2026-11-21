@@ -96,12 +96,12 @@ WHITELIST_ARCHIVE_FILE=/opt/minecraft_server/whitelist_archive.json
 pip install -r requirements.txt
 
 # Botの実行
-python discordbot.py
+python otamarBot.py
 ```
 
 ## 必要ファイル
 
-- `discordbot.py` - メインのBotプログラム
+- `otamarBot.py` - メインのBotプログラム
 - `requirements.txt` - Python依存パッケージ
 - `.env` - 環境変数設定ファイル
 - `whitelist_b.json` - ホワイトリストリセット用JSONファイル（オプション）
