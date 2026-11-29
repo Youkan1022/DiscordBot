@@ -27,7 +27,7 @@ def load_ssh_private_key(ssh_key_value: str):
                 return key_class.from_private_key_file(key_value)
             except Exception:
                 continue
-        raise ValueError('SSH_KEY のファイルは見つかりましたが、秘密鍵として読み込めません。')
+        raise ValueError('OTAMARBOT_SSH_KEY のファイルは見つかりましたが、秘密鍵として読み込めません。')
 
     if 'BEGIN' in key_value:
         normalized_key = key_value.replace('\\n', '\n')
@@ -36,15 +36,14 @@ def load_ssh_private_key(ssh_key_value: str):
                 return key_class.from_private_key(io.StringIO(normalized_key))
             except Exception:
                 continue
-        raise ValueError('SSH_KEY は秘密鍵として解析できません。公開鍵ではなく秘密鍵を設定してください。')
-
-    raise ValueError('SSH_KEY は秘密鍵ファイルパス、または秘密鍵本文を設定してください。')
+        raise ValueError('OTAMARBOT_SSH_KEY は秘密鍵として解析できません。公開鍵ではなく秘密鍵を設定してください。')
+    raise ValueError('OTAMARBOT_SSH_KEY は秘密鍵ファイルパス、または秘密鍵本文を設定してください。')
 
 
 def connect_ssh_client(timeout: int = 20):
     """SSH接続を確立して (client, auth_mode) を返す。"""
     if not SSH_HOST or not SSH_USER:
-        raise ValueError('SSH接続情報が不足しています。SSH_HOST / SSH_USER を確認してください。')
+        raise ValueError('SSH接続情報が不足しています。OTAMARBOT_SSH_HOST / OTAMARBOT_SSH_USER を確認してください。')
 
     ssh = paramiko.SSHClient()
     ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
@@ -69,7 +68,7 @@ def connect_ssh_client(timeout: int = 20):
         except Exception as e:
             key_error = e
             if not SSH_PASS:
-                raise ValueError(f'SSH_KEY での認証に失敗しました: {e}')
+                raise ValueError(f'OTAMARBOT_SSH_KEY での認証に失敗しました: {e}')
 
     if SSH_PASS:
         ssh.connect(password=SSH_PASS, **connect_kwargs)
@@ -77,7 +76,7 @@ def connect_ssh_client(timeout: int = 20):
 
     if key_error:
         raise ValueError(f'SSH認証に失敗しました: {key_error}')
-    raise ValueError('SSH_KEY または SSH_PASSが未設定です。')
+    raise ValueError('OTAMARBOT_SSH_KEY または OTAMARBOT_SSH_PASSが未設定です。')
 
 
 def run_ssh_command(ssh: paramiko.SSHClient, command: str, timeout: int = 15):

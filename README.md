@@ -18,6 +18,8 @@ uiroBot/.venv/Scripts/python -m pip install -r uiroBot/requirements.txt
 ```
 
 Create a `.env` file in each bot directory with that bot's required settings.
+For deployments that run both bots with one shared environment, use
+`OTAMARBOT_DISCORD_TOKEN` for otamarBot and `UIROBOT_DISCORD_TOKEN` for uiroBot.
 Then run from the repository root:
 
 ```powershell

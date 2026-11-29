@@ -51,32 +51,36 @@ RCONとSSHを活用して、ホワイトリスト・ブラックリスト管理�
 
 ```env
 # Discord Bot設定
-DISCORD_TOKEN=your_discord_bot_token
-CHANNEL_IDS=[123456789012345678,987654321098765432]  # 全てのコマンドで許可されるチャンネル
-# もしくは CHANNEL_IDS=123456789012345678,987654321098765432
-USER_CHANNEL_IDS=[123456789012345678]  # /slot が許可されるチャンネル
-# もしくは USER_CHANNEL_IDS=123456789012345678
-MC_CHANNEL_IDS=[987654321098765432]  # /whitelist 系コマンドが許可されるチャンネル
-# もしくは MC_CHANNEL_IDS=987654321098765432
-SLOT_MENTION_USER_ID=123456789012345678  # /slot 当たり時にメンションするユーザーID
-SLOT_DAILY_USAGE_FILE=slot_daily_usage.json # /slot の日次利用記録ファイル
+OTAMARBOT_DISCORD_TOKEN=your_discord_bot_token
+OTAMARBOT_CHANNEL_IDS=[123456789012345678,987654321098765432]  # 全てのコマンドで許可されるチャンネル
+# もしくは OTAMARBOT_CHANNEL_IDS=123456789012345678,987654321098765432
+OTAMARBOT_USER_CHANNEL_IDS=[123456789012345678]  # /slot が許可されるチャンネル
+# もしくは OTAMARBOT_USER_CHANNEL_IDS=123456789012345678
+OTAMARBOT_MC_CHANNEL_IDS=[987654321098765432]  # /whitelist 系コマンドが許可されるチャンネル
+# もしくは OTAMARBOT_MC_CHANNEL_IDS=987654321098765432
+OTAMARBOT_SLOT_MENTION_USER_ID=123456789012345678  # /slot 当たり時にメンションするユーザーID
+OTAMARBOT_SLOT_DAILY_USAGE_FILE=slot_daily_usage.json # /slot の日次利用記録ファイル
 
 # RCON接続設定（Minecraftサーバー）
-RCON_HOST=your_server_ip
-RCON_PORT=25575
-RCON_PASSWORD=your_rcon_password
+OTAMARBOT_RCON_HOST=your_server_ip
+OTAMARBOT_RCON_PORT=25575
+OTAMARBOT_RCON_PASSWORD=your_rcon_password
 
 # SSH接続設定（ConoHa Gameサーバー）
-SSH_HOST=your_ssh_host
-SSH_PORT=2222
-SSH_USER=your_ssh_username
-SSH_KEY=/path/to/private/key  # SSH秘密鍵ファイルパス（パスワード認証の場合は不要）
-SSH_PASS=your_ssh_password   # SSHパスワード（鍵認証の場合は不要）
+OTAMARBOT_SSH_HOST=your_ssh_host
+OTAMARBOT_SSH_PORT=2222
+OTAMARBOT_SSH_USER=your_ssh_username
+OTAMARBOT_SSH_KEY=/path/to/private/key  # SSH秘密鍵ファイルパス（パスワード認証の場合は不要）
+OTAMARBOT_SSH_PASS=your_ssh_password   # SSHパスワード（鍵認証の場合は不要）
 
 # ConoHa Game上の実際の配置に合わせて設定
-SSH_BASE_DIR=/home/your-user/your-minecraft-dir
-CONOHA_AUTO_BACKUP_DIR=/opt/minecraft-manager/backup/<UUID>/auto
-WHITELIST_ARCHIVE_FILE=/opt/minecraft_server/whitelist_archive.json
+OTAMARBOT_SSH_BASE_DIR=/home/your-user/your-minecraft-dir
+OTAMARBOT_CONOHA_AUTO_BACKUP_DIR=/opt/minecraft-manager/backup/<UUID>/auto
+OTAMARBOT_MC_SERVER_WORKDIR=/opt/minecraft_server
+OTAMARBOT_MC_SERVER_JAR_PATH=/opt/minecraft_server/minecraft_server.26.1.1.jar
+OTAMARBOT_MC_SYSTEMD_SERVICE=minecraft-server.service
+OTAMARBOT_WHITELIST_ARCHIVE_FILE=/opt/minecraft_server/whitelist_archive.json
+OTAMARBOT_WHITELIST_RESET_FILE=whitelist_b.json
 
 ```
 
@@ -108,7 +112,7 @@ python otamarBot.py
 
 ## ConoHa Game設定
 
-ConoHa自動バックアップの保管先を `CONOHA_AUTO_BACKUP_DIR` に設定してください。
+ConoHa自動バックアップの保管先を `OTAMARBOT_CONOHA_AUTO_BACKUP_DIR` に設定してください。
 例: `/opt/minecraft-manager/backup/<UUID>/auto`
 
 ## 注意事項

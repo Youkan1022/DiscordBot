@@ -162,7 +162,7 @@ def register_ssh_commands(client):
             return
 
         if not CONOHA_AUTO_BACKUP_DIR:
-            await interaction.followup.send('CONOHA_AUTO_BACKUP_DIR が設定されていません。')
+            await interaction.followup.send('OTAMARBOT_CONOHA_AUTO_BACKUP_DIR が設定されていません。')
             return
 
         running = False
@@ -210,7 +210,7 @@ def register_ssh_commands(client):
             return
 
         if not CONOHA_AUTO_BACKUP_DIR:
-            await interaction.followup.send('CONOHA_AUTO_BACKUP_DIR が設定されていません。')
+            await interaction.followup.send('OTAMARBOT_CONOHA_AUTO_BACKUP_DIR が設定されていません。')
             return
 
         try:
@@ -249,7 +249,7 @@ def register_ssh_commands(client):
             return
 
         if not CONOHA_AUTO_BACKUP_DIR:
-            await interaction.followup.send('CONOHA_AUTO_BACKUP_DIR が設定されていません。')
+            await interaction.followup.send('OTAMARBOT_CONOHA_AUTO_BACKUP_DIR が設定されていません。')
             return
 
         # ファイル名形式（auto_日付.tar.gz）を検証してパストラバーサルを防ぐ。

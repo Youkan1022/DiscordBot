@@ -244,7 +244,7 @@ def register_general_commands(client):
                 if SLOT_MENTION_USER_ID:
                     lines.append(f'<@{SLOT_MENTION_USER_ID}>')
                 else:
-                    lines.append('当たり通知先が未設定です（SLOT_MENTION_USER_ID）。')
+                    lines.append('当たり通知先が未設定です（OTAMARBOT_SLOT_MENTION_USER_ID）。')
                 content = '\n'.join(lines)
             else:
                 content = '🎰\nハズレやで...\nまたチャレンジしてなっ🐸🎵'
@@ -276,7 +276,7 @@ def register_general_commands(client):
                 if SLOT_MENTION_USER_ID:
                     lines.append(f'<@{SLOT_MENTION_USER_ID}>')
                 else:
-                    lines.append('当たり通知先が未設定です（SLOT_MENTION_USER_ID）。')
+                    lines.append('当たり通知先が未設定です（OTAMARBOT_SLOT_MENTION_USER_ID）。')
                 await interaction.response.send_message('\n'.join(lines))
             else:
                 await interaction.response.send_message(f'🎰\n{board}\nハズレやで...\nまたチャレンジしてなっ🐸🎵')
@@ -300,7 +300,7 @@ def register_general_commands(client):
                 if SLOT_MENTION_USER_ID:
                     lines.append(f'<@{SLOT_MENTION_USER_ID}>')
                 else:
-                    lines.append('当たり通知先が未設定です（SLOT_MENTION_USER_ID）。')
+                    lines.append('当たり通知先が未設定です（OTAMARBOT_SLOT_MENTION_USER_ID）。')
                 await interaction.response.send_message('\n'.join(lines))
             else:
                 await interaction.response.send_message(f'🎰\n{board}\nハズレやで...\nまたチャレンジしてなっ🐸🎵')

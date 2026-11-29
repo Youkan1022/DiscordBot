@@ -41,7 +41,7 @@ BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.yaml"
 
 load_dotenv(BASE_DIR / ".env")
-TOKEN = os.getenv("DISCORD_TOKEN")
+TOKEN = os.getenv("UIROBOT_DISCORD_TOKEN")
 
 JST = timezone(timedelta(hours=9), "JST")
 
@@ -254,6 +254,6 @@ async def on_voice_state_update(
 if __name__ == "__main__":
     if not TOKEN:
         raise SystemExit(
-            ".env に DISCORD_TOKEN が設定されていません。.env.example を参考に .env を作成してください。"
+            ".env に UIROBOT_DISCORD_TOKEN が設定されていません。.env.example を参考に .env を作成してください。"
         )
     bot.run(TOKEN, log_handler=None)
